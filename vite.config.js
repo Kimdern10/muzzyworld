@@ -10,11 +10,24 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.js',
                 'resources/js/passkeys.js',
+                'resources/css/site.css',
+                'resources/js/site.js',
             ],
             refresh: true,
             fonts: [
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
+                }),
+                bunny('Cormorant Garamond', {
+                    alias: 'display',
+                    variable: '--mz-display',
+                    weights: [500, 600, 700],
+                    styles: ['normal', 'italic'],
+                }),
+                bunny('Jost', {
+                    alias: 'body',
+                    variable: '--mz-body',
+                    weights: [300, 400, 500, 600],
                 }),
             ],
         }),

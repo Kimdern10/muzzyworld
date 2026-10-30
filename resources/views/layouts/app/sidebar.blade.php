@@ -6,28 +6,41 @@
     <body class="min-h-screen bg-white dark:bg-zinc-800">
         <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
             <flux:sidebar.header>
-                <x-app-logo :sidebar="true" href="{{ route('dashboard') }}" wire:navigate />
+                <x-app-logo :sidebar="true" href="{{ route('admin.dashboard') }}" wire:navigate />
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
+            @php
+                $pendingBookings = \App\Models\Booking::query()->where('status', \App\Enums\BookingStatus::Pending)->count();
+                $unreadEnquiries = \App\Models\Enquiry::query()->whereNull('read_at')->count();
+            @endphp
+
             <flux:sidebar.nav>
-                <flux:sidebar.group :heading="__('Platform')" class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        {{ __('Dashboard') }}
-                    </flux:sidebar.item>
+                <flux:sidebar.group heading="Front desk" class="grid">
+                    <flux:sidebar.item icon="home" :href="route('admin.dashboard')" :current="request()->routeIs('admin.dashboard')" wire:navigate>Dashboard</flux:sidebar.item>
+                    <flux:sidebar.item icon="clipboard-document-list" :href="route('admin.bookings')" :current="request()->routeIs('admin.bookings*')" :badge="$pendingBookings ?: null" wire:navigate>Bookings</flux:sidebar.item>
+                    <flux:sidebar.item icon="calendar-days" :href="route('admin.calendar')" :current="request()->routeIs('admin.calendar')" wire:navigate>Availability calendar</flux:sidebar.item>
+                    <flux:sidebar.item icon="inbox" :href="route('admin.enquiries')" :current="request()->routeIs('admin.enquiries')" :badge="$unreadEnquiries ?: null" wire:navigate>Enquiries</flux:sidebar.item>
+                </flux:sidebar.group>
+
+                <flux:sidebar.group heading="Rooms & rates" class="grid">
+                    <flux:sidebar.item icon="key" :href="route('admin.room-types')" :current="request()->routeIs('admin.room-types*')" wire:navigate>Rooms & room types</flux:sidebar.item>
+                    <flux:sidebar.item icon="banknotes" :href="route('admin.rates')" :current="request()->routeIs('admin.rates')" wire:navigate>Seasonal prices</flux:sidebar.item>
+                </flux:sidebar.group>
+
+                <flux:sidebar.group heading="Website" class="grid">
+                    <flux:sidebar.item icon="sparkles" :href="route('admin.facilities')" :current="request()->routeIs('admin.facilities')" wire:navigate>Facilities</flux:sidebar.item>
+                    <flux:sidebar.item icon="photo" :href="route('admin.gallery')" :current="request()->routeIs('admin.gallery')" wire:navigate>Gallery</flux:sidebar.item>
+                    <flux:sidebar.item icon="chat-bubble-left-right" :href="route('admin.testimonials')" :current="request()->routeIs('admin.testimonials')" wire:navigate>Testimonials</flux:sidebar.item>
+                    <flux:sidebar.item icon="question-mark-circle" :href="route('admin.faqs')" :current="request()->routeIs('admin.faqs')" wire:navigate>FAQs</flux:sidebar.item>
+                    <flux:sidebar.item icon="cog-6-tooth" :href="route('admin.settings')" :current="request()->routeIs('admin.settings')" wire:navigate>Site settings</flux:sidebar.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
             <flux:spacer />
 
             <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                    {{ __('Repository') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                    {{ __('Documentation') }}
-                </flux:sidebar.item>
+                <flux:sidebar.item icon="globe-alt" :href="route('home')" target="_blank">View website</flux:sidebar.item>
             </flux:sidebar.nav>
 
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
