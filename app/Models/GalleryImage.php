@@ -22,7 +22,7 @@ class GalleryImage extends Model
     /**
      * @var list<string>
      */
-    public const array CATEGORIES = ['Hotel', 'Rooms', 'Dining', 'Pool & gym', 'Events'];
+    public const array CATEGORIES = ['Hotel', 'Rooms', 'Dining', 'Nightlife', 'Gym & spa', 'Events'];
 
     public function url(bool $small = false): ?string
     {

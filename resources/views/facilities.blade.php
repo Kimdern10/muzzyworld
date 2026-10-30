@@ -1,6 +1,6 @@
-<x-layouts::site title="Facilities" description="Restaurant, lounge bar, swimming pool, fitness centre and a 500-seat event hall at Muzzy World, Nibo.">
-    <x-page-hero eyebrow="Facilities" title="Dine, unwind and celebrate" :image="\Database\Seeders\ContentSeeder::photo('1571896349842-33c89424de2d')"
-        text="From native soups at The Silver Spoon to laps in the pool and late cocktails at the Crimson Lounge, there is always something to enjoy." />
+<x-layouts::site title="Facilities" description="Restaurant, bar & nightclub, gym, spa, barbing salon, cyber café and an event hall at Muzzy World, Nibo.">
+    <x-page-hero eyebrow="Facilities" title="Dine, dance, unwind and celebrate" :image="\Database\Seeders\ContentSeeder::photo('1566737236500-c8ac43014a67')"
+        text="From local and intercontinental dishes to a workout, a fresh cut, a spa treatment and a night at the club, there is always something to enjoy." />
 
     <section class="py-20 sm:py-28">
         <div class="mx-auto max-w-7xl space-y-24 px-4 sm:space-y-32 sm:px-6 lg:px-8">

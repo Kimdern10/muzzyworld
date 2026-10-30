@@ -93,7 +93,7 @@ new #[Title('Facilities')] class extends Component
     <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
             <flux:heading size="xl">Facilities</flux:heading>
-            <flux:text>Restaurant, bar, pool, gym, event hall and anything else shown on the website.</flux:text>
+            <flux:text>Restaurant, bar & nightclub, gym, spa, event hall and anything else shown on the website.</flux:text>
         </div>
         <flux:button variant="primary" icon="plus" wire:click="edit">New facility</flux:button>
     </div>

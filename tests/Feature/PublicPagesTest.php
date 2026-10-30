@@ -15,7 +15,7 @@ it('shows the home page sections and hotel structured data', function () {
     $this->get(route('home'))
         ->assertOk()
         ->assertSee('Deluxe Room')
-        ->assertSee('The Grand Hall')
+        ->assertSee('Bar &amp; Nightclub', false)
         ->assertSee('Questions guests ask')
         ->assertSee('"@type":"Hotel"', false)
         ->assertSee('data-map', false);

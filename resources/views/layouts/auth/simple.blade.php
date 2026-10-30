@@ -8,7 +8,7 @@
         <div class="grid min-h-svh lg:grid-cols-[1.1fr_1fr]">
             {{-- Photo panel (large screens) --}}
             <aside class="relative isolate hidden overflow-hidden bg-zinc-950 text-white lg:flex lg:flex-col lg:justify-between lg:p-12">
-                <img src="{{ \Database\Seeders\ContentSeeder::photo('1564501049412-61c2a3083791') }}" alt="" class="absolute inset-0 -z-10 size-full scale-105 object-cover opacity-55" />
+                <img src="{{ \Database\Seeders\ContentSeeder::photo('1590381105924-c72589b9ef3f') }}" alt="" class="absolute inset-0 -z-10 size-full scale-105 object-cover opacity-55" />
                 <div class="absolute inset-0 -z-10 bg-gradient-to-t from-zinc-950 via-zinc-950/60 to-zinc-950/30"></div>
                 <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,rgb(200_16_46/0.45),transparent_60%)]"></div>
 

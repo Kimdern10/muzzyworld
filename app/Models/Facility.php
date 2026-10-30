@@ -33,7 +33,10 @@ class Facility extends Model
     public const array ICONS = [
         'cake' => 'Restaurant',
         'beaker' => 'Bar',
-        'sun' => 'Pool',
+        'musical-note' => 'Nightclub / music',
+        'scissors' => 'Spa / barbing salon',
+        'computer-desktop' => 'Cyber café',
+        'sun' => 'Outdoor',
         'bolt' => 'Gym',
         'building-library' => 'Event hall',
         'wifi' => 'Wi-Fi',

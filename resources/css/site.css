@@ -259,15 +259,20 @@
     transform: none;
 }
 
-/* Clip-path image reveal. */
+/* Clip-path image reveal. The clip goes on the children, not the observed box,
+   so the box keeps its size and the IntersectionObserver can still see it. */
 .js [data-reveal='curtain'] {
     opacity: 1;
     transform: none;
-    clip-path: inset(0 0 100% 0);
-    transition: clip-path 1.4s var(--ease-luxe);
 }
 
-.js [data-reveal='curtain'].is-visible {
+.js [data-reveal='curtain'] > * {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 1.4s var(--ease-luxe);
+    transition-delay: var(--delay, 0ms);
+}
+
+.js [data-reveal='curtain'].is-visible > * {
     clip-path: inset(0 0 0 0);
 }
 
@@ -429,6 +434,7 @@ details[open] .faq-icon {
     }
 
     .js [data-reveal],
+    .js [data-reveal='curtain'] > *,
     .split-word > span {
         opacity: 1 !important;
         transform: none !important;

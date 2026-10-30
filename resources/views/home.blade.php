@@ -1,6 +1,6 @@
 @php
     $s = \App\Models\Setting::values();
-    $heroImages = ['1551882547-ff40c63fe5fa', '1566073771259-6a8506099945', '1519167758481-83f550bb49b3'];
+    $heroImages = ['1551882547-ff40c63fe5fa', '1566737236500-c8ac43014a67', '1519167758481-83f550bb49b3'];
 @endphp
 
 <x-layouts::site>
@@ -59,7 +59,7 @@
     {{-- Stats --}}
     <section class="border-b border-silver-200 bg-white dark:border-silver-800 dark:bg-silver-900">
         <div class="mx-auto grid max-w-7xl grid-cols-2 divide-silver-200 px-4 sm:px-6 lg:grid-cols-4 lg:divide-x lg:px-8 dark:divide-silver-800">
-            @foreach ([[$roomCount, '', 'Rooms & suites'], [500, '', 'Seat event hall'], [24, '/7', 'Power & security'], [4.9, '★', 'Guest rating']] as $i => [$value, $suffix, $label])
+            @foreach ([[$roomCount, '', 'Rooms & suites'], [$facilities->count(), '', 'Facilities in one place'], [24, '/7', 'Power & security'], [4.9, '★', 'Guest rating']] as $i => [$value, $suffix, $label])
                 <div class="px-4 py-10 text-center" data-reveal style="--delay: {{ $i * 100 }}ms">
                     <p class="font-display text-5xl font-semibold text-silver-950 dark:text-white"><span data-count="{{ $value }}">{{ $value }}</span><span class="text-crimson-500">{{ $suffix }}</span></p>
                     <p class="mt-2 text-xs tracking-[0.25em] text-silver-500 uppercase">{{ $label }}</p>
@@ -73,7 +73,7 @@
         <div class="mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             <div class="relative h-[480px] sm:h-[560px]">
                 <div class="absolute top-0 left-0 h-[78%] w-[72%] overflow-hidden rounded-[2rem]" data-reveal="curtain">
-                    <img src="{{ \Database\Seeders\ContentSeeder::photo('1564501049412-61c2a3083791') }}" alt="The hotel lobby" loading="lazy" class="h-[115%] w-full object-cover" data-parallax="0.08" />
+                    <img src="{{ \Database\Seeders\ContentSeeder::photo('1590381105924-c72589b9ef3f') }}" alt="The hotel lobby" loading="lazy" class="h-[115%] w-full object-cover" data-parallax="0.08" />
                 </div>
                 <div class="absolute right-0 bottom-0 h-[58%] w-[52%] overflow-hidden rounded-[2rem] border-8 border-silver-50 shadow-2xl dark:border-silver-950" data-reveal="curtain" style="--delay: 250ms">
                     <img src="{{ \Database\Seeders\ContentSeeder::photo('1590490360182-c33d57733427') }}" alt="A Deluxe Room" loading="lazy" class="size-full object-cover" />
@@ -158,7 +158,7 @@
         <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgb(200_16_46/0.25),transparent_50%)]"></div>
         <div class="mx-auto grid max-w-7xl gap-20 px-4 sm:px-6 lg:px-8">
             @foreach ([
-                ['Dining', $s['restaurant_title'], $s['restaurant_text'], '1517248135467-4c7edcad34c4', 'facilities', 'See dining & bar'],
+                ['Dining', $s['restaurant_title'], $s['restaurant_text'], '1566737236500-c8ac43014a67', 'facilities', 'See dining & nightlife'],
                 ['Events', $s['events_title'], $s['events_text'], '1464366400600-7168b8af9bc3', 'events', 'Plan your event'],
             ] as $i => [$eyebrow, $title, $text, $photo, $route, $cta])
                 <div class="grid items-center gap-12 lg:grid-cols-2">

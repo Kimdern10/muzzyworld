@@ -1,5 +1,5 @@
 <x-layouts::site title="Manage my booking" description="Look up your Muzzy World booking to view, download or cancel it.">
-    <x-page-hero eyebrow="Manage my booking" title="Find your booking" :image="\Database\Seeders\ContentSeeder::photo('1564501049412-61c2a3083791')"
+    <x-page-hero eyebrow="Manage my booking" title="Find your booking" :image="\Database\Seeders\ContentSeeder::photo('1590381105924-c72589b9ef3f')"
         text="Enter the reference from your confirmation email (it starts with MZW-) and the email address you booked with." />
 
     <section class="py-16 sm:py-24">
