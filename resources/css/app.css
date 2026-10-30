@@ -23,6 +23,11 @@
     --color-zinc-900: #171717;
     --color-zinc-950: #0a0a0a;
 
+    --font-display: var(--mz-display), 'Cormorant Garamond', Georgia, serif;
+    --color-silver-950: #0e0f11;
+    --color-silver-300: #c3c8d0;
+    --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
     --color-accent: #a90d27;
     --color-accent-content: #a90d27;
     --color-accent-foreground: var(--color-white);

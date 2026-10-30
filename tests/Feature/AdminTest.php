@@ -162,6 +162,15 @@ it('saves site settings and shows them on the website', function () {
     $this->get(route('home'))->assertSee('+234 809 111 2222')->assertSee('Welcome to the new Muzzy World');
 });
 
+it('shows the branded staff login page', function () {
+    $this->get(route('login'))
+        ->assertOk()
+        ->assertSee('Welcome back')
+        ->assertSee('Staff portal')
+        ->assertSee('Manage my booking')
+        ->assertDontSee('Sign up');
+});
+
 it('creates an admin login from the command line', function () {
     $this->artisan('app:create-admin', ['--name' => 'Manager', '--email' => 'Manager@MuzzyWorld.test', '--password' => 'a-strong-password'])->assertSuccessful();
 
