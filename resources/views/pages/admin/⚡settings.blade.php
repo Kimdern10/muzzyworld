@@ -3,9 +3,9 @@
 use App\Models\Setting;
 use Flux\Flux;
 use Livewire\Attributes\Title;
-use Livewire\Component;
+use App\Livewire\ManagerComponent;
 
-new #[Title('Site settings')] class extends Component
+new #[Title('Site settings')] class extends ManagerComponent
 {
     /** @var array<string, string> */
     public array $values = [];

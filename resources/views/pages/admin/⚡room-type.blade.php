@@ -9,10 +9,10 @@ use App\Support\Media;
 use Flux\Flux;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Title;
-use Livewire\Component;
+use App\Livewire\ManagerComponent;
 use Livewire\WithFileUploads;
 
-new #[Title('Edit room type')] class extends Component
+new #[Title('Edit room type')] class extends ManagerComponent
 {
     use WithFileUploads;
 

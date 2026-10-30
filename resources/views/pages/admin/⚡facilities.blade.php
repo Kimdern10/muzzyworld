@@ -6,10 +6,10 @@ use App\Support\Media;
 use Flux\Flux;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Title;
-use Livewire\Component;
+use App\Livewire\ManagerComponent;
 use Livewire\WithFileUploads;
 
-new #[Title('Facilities')] class extends Component
+new #[Title('Facilities')] class extends ManagerComponent
 {
     use WithFileUploads;
 

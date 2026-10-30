@@ -3,9 +3,9 @@
 use App\Models\RoomType;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Title;
-use Livewire\Component;
+use App\Livewire\ManagerComponent;
 
-new #[Title('Rooms & room types')] class extends Component
+new #[Title('Rooms & room types')] class extends ManagerComponent
 {
     public string $name = '';
 

@@ -5,10 +5,10 @@ use App\Support\ImageOptimizer;
 use App\Support\Media;
 use Flux\Flux;
 use Livewire\Attributes\Title;
-use Livewire\Component;
+use App\Livewire\ManagerComponent;
 use Livewire\WithFileUploads;
 
-new #[Title('Gallery')] class extends Component
+new #[Title('Gallery')] class extends ManagerComponent
 {
     use WithFileUploads;
 

@@ -156,6 +156,23 @@
             </div>
         </footer>
 
+        {{-- Staff shortcut back to the admin, shown only to logged-in staff --}}
+        @if (auth()->user()?->is_admin)
+            @php($pending = \App\Models\Booking::query()->where('status', \App\Enums\BookingStatus::Pending)->count())
+            <a href="{{ route('admin.dashboard') }}" data-admin-shortcut
+                aria-label="Admin dashboard"
+                class="fixed bottom-20 left-4 z-40 flex items-center gap-3 rounded-full border border-white/10 bg-silver-950/95 p-2 text-sm text-white shadow-2xl shadow-black/40 backdrop-blur transition hover:-translate-y-0.5 hover:bg-silver-900 sm:left-6 sm:pr-4 lg:bottom-6">
+                <img src="/favicon.svg" alt="" class="size-8" />
+                <span class="hidden leading-tight sm:block">
+                    <span class="block font-medium">Admin dashboard</span>
+                    <span class="block text-xs text-silver-400">{{ auth()->user()->staffRole()?->label() }} · {{ str(auth()->user()->name)->before(' ') }}</span>
+                </span>
+                @if ($pending)
+                    <span class="grid min-w-6 place-items-center rounded-full bg-crimson-600 px-1.5 py-0.5 text-xs font-semibold" title="{{ $pending }} {{ str('booking')->plural($pending) }} waiting for confirmation">{{ $pending }}</span>
+                @endif
+            </a>
+        @endif
+
         {{-- WhatsApp button --}}
         @if ($s['whatsapp'])
             <a href="https://wa.me/{{ preg_replace('/\D/', '', $s['whatsapp']) }}?text={{ rawurlencode('Hello '.$s['hotel_name'].', I would like to make an enquiry.') }}" target="_blank" rel="noopener"

@@ -5,6 +5,7 @@ namespace App\Actions;
 use App\Enums\BookingStatus;
 use App\Mail\BookingStatusUpdated;
 use App\Models\Booking;
+use App\Models\User;
 use App\Services\Availability;
 use App\Support\Mailer;
 use Illuminate\Validation\ValidationException;
@@ -35,7 +36,7 @@ class UpdateBookingStatus
         return in_array($to, self::ALLOWED[$booking->status->value], true);
     }
 
-    public function handle(Booking $booking, BookingStatus $to, bool $notifyGuest = true): Booking
+    public function handle(Booking $booking, BookingStatus $to, bool $notifyGuest = true, ?User $by = null): Booking
     {
         if (! self::canMove($booking, $to)) {
             throw ValidationException::withMessages([
@@ -57,6 +58,10 @@ class UpdateBookingStatus
         }
 
         $booking->status = $to;
+
+        if ($to === BookingStatus::Confirmed) {
+            $booking->confirmed_by = $by?->id;
+        }
 
         match ($to) {
             BookingStatus::Confirmed => $booking->confirmed_at = now(),

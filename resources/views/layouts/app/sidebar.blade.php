@@ -23,6 +23,7 @@
                     <flux:sidebar.item icon="inbox" :href="route('admin.enquiries')" :current="request()->routeIs('admin.enquiries')" :badge="$unreadEnquiries ?: null" wire:navigate>Enquiries</flux:sidebar.item>
                 </flux:sidebar.group>
 
+                @if (auth()->user()->isManager())
                 <flux:sidebar.group heading="Rooms & rates" class="grid">
                     <flux:sidebar.item icon="key" :href="route('admin.room-types')" :current="request()->routeIs('admin.room-types*')" wire:navigate>Rooms & room types</flux:sidebar.item>
                     <flux:sidebar.item icon="banknotes" :href="route('admin.rates')" :current="request()->routeIs('admin.rates')" wire:navigate>Seasonal prices</flux:sidebar.item>
@@ -34,13 +35,16 @@
                     <flux:sidebar.item icon="chat-bubble-left-right" :href="route('admin.testimonials')" :current="request()->routeIs('admin.testimonials')" wire:navigate>Testimonials</flux:sidebar.item>
                     <flux:sidebar.item icon="question-mark-circle" :href="route('admin.faqs')" :current="request()->routeIs('admin.faqs')" wire:navigate>FAQs</flux:sidebar.item>
                     <flux:sidebar.item icon="cog-6-tooth" :href="route('admin.settings')" :current="request()->routeIs('admin.settings')" wire:navigate>Site settings</flux:sidebar.item>
+                    <flux:sidebar.item icon="users" :href="route('admin.staff')" :current="request()->routeIs('admin.staff')" wire:navigate>Staff logins</flux:sidebar.item>
                 </flux:sidebar.group>
+                @endif
             </flux:sidebar.nav>
 
             <flux:spacer />
 
             <flux:sidebar.nav>
                 <flux:sidebar.item icon="globe-alt" :href="route('home')" target="_blank">View website</flux:sidebar.item>
+                <flux:text class="px-3 text-xs">Signed in as {{ auth()->user()->staffRole()?->label() }}</flux:text>
             </flux:sidebar.nav>
 
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />

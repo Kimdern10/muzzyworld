@@ -28,7 +28,7 @@ new #[Title('Bookings')] class extends Component
     public function with(): array
     {
         $bookings = Booking::query()
-            ->with('roomType', 'room')
+            ->with('roomType', 'room', 'confirmedBy')
             ->when($this->search !== '', function ($query): void {
                 $term = '%'.trim($this->search).'%';
                 $query->where(fn ($q) => $q->where('reference', 'like', $term)->orWhere('guest_name', 'like', $term)->orWhere('email', 'like', $term)->orWhere('phone', 'like', $term));
@@ -87,7 +87,10 @@ new #[Title('Bookings')] class extends Component
                         <td class="px-4 py-3">{{ $booking->roomType->name }}<span class="block text-zinc-500">{{ $booking->room ? 'Room '.$booking->room->number : 'No room' }}</span></td>
                         <td class="px-4 py-3">{{ $booking->check_in->format('j M') }} → {{ $booking->check_out->format('j M Y') }}<span class="block text-zinc-500">{{ $booking->nights }} {{ str('night')->plural($booking->nights) }}</span></td>
                         <td class="px-4 py-3">₦{{ number_format($booking->total) }}</td>
-                        <td class="px-4 py-3"><flux:badge size="sm" :color="$booking->status->color()">{{ $booking->status->label() }}</flux:badge></td>
+                        <td class="px-4 py-3">
+                            <flux:badge size="sm" :color="$booking->status->color()">{{ $booking->status->label() }}</flux:badge>
+                            @if ($booking->confirmedBy)<span class="mt-1 block text-xs text-zinc-500">by {{ $booking->confirmedBy->name }}</span>@endif
+                        </td>
                     </tr>
                 @empty
                     <tr><td colspan="6" class="px-4 py-10 text-center text-zinc-500">No bookings match.</td></tr>

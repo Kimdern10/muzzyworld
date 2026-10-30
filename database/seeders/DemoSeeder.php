@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Enums\BookingStatus;
+use App\Enums\StaffRole;
 use App\Models\Booking;
 use App\Models\Enquiry;
 use App\Models\RoomType;
@@ -12,19 +13,23 @@ use App\Services\RoomPricing;
 use Illuminate\Database\Seeder;
 
 /**
- * A demo admin login (admin@muzzyworld.test / password) plus realistic bookings
+ * Demo staff logins (admin@muzzyworld.test = manager, reception@muzzyworld.test = receptionist,
+ * both with the password "password") plus realistic bookings
  * around today and a few enquiries, so the admin has something to show.
  */
 class DemoSeeder extends Seeder
 {
     public function run(Availability $availability, RoomPricing $pricing): void
     {
-        User::query()->firstOrCreate(['email' => 'admin@muzzyworld.test'], [
-            'name' => 'Hotel Manager',
-            'password' => 'password',
-            'is_admin' => true,
-            'email_verified_at' => now(),
-        ]);
+        foreach ([['admin@muzzyworld.test', 'Hotel Manager', StaffRole::Manager], ['reception@muzzyworld.test', 'Front Desk', StaffRole::Receptionist]] as [$email, $name, $role]) {
+            User::query()->firstOrNew(['email' => $email])->forceFill([
+                'name' => $name,
+                'password' => 'password',
+                'is_admin' => true,
+                'role' => $role,
+                'email_verified_at' => now(),
+            ])->save();
+        }
 
         if (Booking::query()->exists()) {
             return;

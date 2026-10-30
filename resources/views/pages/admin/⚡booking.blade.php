@@ -22,7 +22,7 @@ new #[Title('Booking')] class extends Component
 
     public function mount(Booking $booking): void
     {
-        $this->booking = $booking->load('roomType', 'room');
+        $this->booking = $booking->load('roomType', 'room', 'confirmedBy');
         $this->admin_notes = (string) $booking->admin_notes;
         $this->room_id = (string) $booking->room_id;
     }
@@ -43,8 +43,8 @@ new #[Title('Booking')] class extends Component
     public function setStatus(string $status, UpdateBookingStatus $updateStatus): void
     {
         $to = BookingStatus::from($status);
-        $updateStatus->handle($this->booking, $to, $this->notify);
-        $this->booking->refresh()->load('roomType', 'room');
+        $updateStatus->handle($this->booking, $to, $this->notify, auth()->user());
+        $this->booking->refresh()->load('roomType', 'room', 'confirmedBy');
         $this->room_id = (string) $this->booking->room_id;
 
         Flux::toast(variant: 'success', text: "Booking marked as \"{$to->label()}\".".($this->notify && in_array($to, [BookingStatus::Confirmed, BookingStatus::Cancelled], true) ? ' The guest has been emailed.' : ''));
@@ -172,7 +172,7 @@ new #[Title('Booking')] class extends Component
                     <li>Requested: {{ $booking->created_at?->format('j M, g:ia') }}</li>
                     @foreach (['confirmed_at' => 'Confirmed', 'checked_in_at' => 'Checked in', 'checked_out_at' => 'Checked out', 'cancelled_at' => 'Cancelled'] as $field => $label)
                         @if ($booking->{$field})
-                            <li>{{ $label }}: {{ $booking->{$field}->format('j M, g:ia') }}</li>
+                            <li>{{ $label }}: {{ $booking->{$field}->format('j M, g:ia') }}@if ($field === 'confirmed_at' && $booking->confirmedBy) <span class="font-medium">by {{ $booking->confirmedBy->name }}</span>@endif</li>
                         @endif
                     @endforeach
                 </ul>

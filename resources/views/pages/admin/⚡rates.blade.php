@@ -4,9 +4,9 @@ use App\Models\RoomType;
 use App\Models\SeasonalRate;
 use Flux\Flux;
 use Livewire\Attributes\Title;
-use Livewire\Component;
+use App\Livewire\ManagerComponent;
 
-new #[Title('Seasonal prices')] class extends Component
+new #[Title('Seasonal prices')] class extends ManagerComponent
 {
     public ?int $editingId = null;
 

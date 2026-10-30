@@ -3,9 +3,9 @@
 use App\Models\Faq;
 use Flux\Flux;
 use Livewire\Attributes\Title;
-use Livewire\Component;
+use App\Livewire\ManagerComponent;
 
-new #[Title('FAQs')] class extends Component
+new #[Title('FAQs')] class extends ManagerComponent
 {
     public ?int $editingId = null;
 

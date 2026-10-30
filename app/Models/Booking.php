@@ -32,6 +32,7 @@ use Illuminate\Support\Facades\URL;
  * @property string|null $admin_notes
  * @property string|null $ip_address
  * @property CarbonImmutable|null $confirmed_at
+ * @property int|null $confirmed_by
  * @property CarbonImmutable|null $cancelled_at
  * @property CarbonImmutable|null $checked_in_at
  * @property CarbonImmutable|null $checked_out_at
@@ -39,11 +40,12 @@ use Illuminate\Support\Facades\URL;
  * @property CarbonImmutable|null $updated_at
  * @property-read RoomType $roomType
  * @property-read Room|null $room
+ * @property-read User|null $confirmedBy
  */
 #[Fillable([
     'reference', 'room_type_id', 'room_id', 'status', 'check_in', 'check_out', 'nights', 'adults', 'children', 'total',
     'guest_name', 'email', 'phone', 'arrival_time', 'special_requests', 'admin_notes', 'ip_address',
-    'confirmed_at', 'cancelled_at', 'checked_in_at', 'checked_out_at',
+    'confirmed_at', 'confirmed_by', 'cancelled_at', 'checked_in_at', 'checked_out_at',
 ])]
 class Booking extends Model
 {
@@ -105,6 +107,16 @@ class Booking extends Model
     public function room(): BelongsTo
     {
         return $this->belongsTo(Room::class);
+    }
+
+    /**
+     * The staff member who confirmed the booking.
+     *
+     * @return BelongsTo<User, $this>
+     */
+    public function confirmedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'confirmed_by');
     }
 
     /**

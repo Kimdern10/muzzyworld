@@ -33,15 +33,20 @@ Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.'
     Route::livewire('bookings', 'pages::admin.bookings')->name('bookings');
     Route::livewire('bookings/{booking}', 'pages::admin.booking')->name('bookings.show');
     Route::livewire('calendar', 'pages::admin.calendar')->name('calendar');
-    Route::livewire('rooms', 'pages::admin.room-types')->name('room-types');
-    Route::livewire('rooms/{roomType:id}', 'pages::admin.room-type')->name('room-types.edit');
-    Route::livewire('seasonal-rates', 'pages::admin.rates')->name('rates');
-    Route::livewire('facilities', 'pages::admin.facilities')->name('facilities');
-    Route::livewire('gallery', 'pages::admin.gallery')->name('gallery');
-    Route::livewire('testimonials', 'pages::admin.testimonials')->name('testimonials');
-    Route::livewire('faqs', 'pages::admin.faqs')->name('faqs');
     Route::livewire('enquiries', 'pages::admin.enquiries')->name('enquiries');
-    Route::livewire('settings', 'pages::admin.settings')->name('settings');
+
+    // Managers only: rooms, prices, website content, settings and staff logins.
+    Route::middleware('manager')->group(function () {
+        Route::livewire('rooms', 'pages::admin.room-types')->name('room-types');
+        Route::livewire('rooms/{roomType:id}', 'pages::admin.room-type')->name('room-types.edit');
+        Route::livewire('seasonal-rates', 'pages::admin.rates')->name('rates');
+        Route::livewire('facilities', 'pages::admin.facilities')->name('facilities');
+        Route::livewire('gallery', 'pages::admin.gallery')->name('gallery');
+        Route::livewire('testimonials', 'pages::admin.testimonials')->name('testimonials');
+        Route::livewire('faqs', 'pages::admin.faqs')->name('faqs');
+        Route::livewire('settings', 'pages::admin.settings')->name('settings');
+        Route::livewire('staff', 'pages::admin.staff')->name('staff');
+    });
 });
 
 require __DIR__.'/settings.php';

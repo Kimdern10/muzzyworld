@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\StaffRole;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -22,6 +23,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
  * @property Carbon|null $email_verified_at
  * @property string $password
  * @property bool $is_admin
+ * @property StaffRole|null $role
  * @property string|null $two_factor_secret
  * @property string|null $two_factor_recovery_codes
  * @property Carbon|null $two_factor_confirmed_at
@@ -47,7 +49,25 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_admin' => 'boolean',
+            'role' => StaffRole::class,
         ];
+    }
+
+    /**
+     * Managers can do everything. Staff saved before roles existed count as managers.
+     */
+    public function isManager(): bool
+    {
+        return $this->is_admin && $this->role !== StaffRole::Receptionist;
+    }
+
+    public function staffRole(): ?StaffRole
+    {
+        if (! $this->is_admin) {
+            return null;
+        }
+
+        return $this->role ?? StaffRole::Manager;
     }
 
     /**
