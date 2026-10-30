@@ -20,6 +20,6 @@ class BookingPdf
 
     public static function filename(Booking $booking): string
     {
-        return "muzzyworld-booking-{$booking->reference}.pdf";
+        return "muzzy-world-booking-{$booking->reference}.pdf";
     }
 }

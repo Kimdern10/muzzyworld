@@ -1,4 +1,4 @@
-<x-layouts::site title="Manage my booking" description="Look up your Muzzyworld Hotel booking to view, download or cancel it.">
+<x-layouts::site title="Manage my booking" description="Look up your Muzzy World booking to view, download or cancel it.">
     <x-page-hero eyebrow="Manage my booking" title="Find your booking" :image="\Database\Seeders\ContentSeeder::photo('1564501049412-61c2a3083791')"
         text="Enter the reference from your confirmation email (it starts with MZW-) and the email address you booked with." />
 

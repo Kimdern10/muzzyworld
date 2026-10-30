@@ -151,7 +151,7 @@
 
                 <div class="mt-16 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-silver-500 sm:flex-row sm:items-center sm:justify-between">
                     <p>&copy; {{ date('Y') }} {{ $s['hotel_name'] }}. All rights reserved.</p>
-                    <p class="tracking-[0.3em] uppercase">Awka · Anambra · Nigeria</p>
+                    <p class="tracking-[0.3em] uppercase">Nibo · Awka South · Anambra</p>
                 </div>
             </div>
         </footer>

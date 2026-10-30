@@ -1,6 +1,6 @@
 @php($s = \App\Models\Setting::values())
 
-<x-layouts::site title="Contact us" description="Call, email or message Muzzyworld Hotel in Awka, Anambra State. Find directions and opening hours.">
+<x-layouts::site title="Contact us" description="Call, email or message Muzzy World in Nibo, Anambra State. Find directions and opening hours.">
     <x-page-hero eyebrow="Contact" title="We'd love to hear from you" :image="\Database\Seeders\ContentSeeder::photo('1542314831-068cd1dbfeeb')"
         text="Reservations, airport transfers, group bookings or just a question: our front desk is open 24 hours." />
 

@@ -1,40 +1,25 @@
 @props(['light' => false, 'compact' => false])
 
-{{-- Muzzyworld crest: a brushed-silver ring around a crimson "M" with a small crown, plus the wordmark. --}}
-<span {{ $attributes->merge(['class' => 'group inline-flex items-center gap-3']) }}>
-    <svg viewBox="0 0 64 64" class="size-11 shrink-0 transition duration-700 ease-luxe group-hover:rotate-[8deg]" aria-hidden="true">
-        <defs>
-            <linearGradient id="mz-silver" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#f7f8fa" />
-                <stop offset=".35" stop-color="#a0a6b0" />
-                <stop offset=".6" stop-color="#ffffff" />
-                <stop offset="1" stop-color="#7d838e" />
-            </linearGradient>
-            <linearGradient id="mz-red" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#e44861" />
-                <stop offset=".55" stop-color="#c8102e" />
-                <stop offset="1" stop-color="#8a0b20" />
-            </linearGradient>
-        </defs>
-        <circle cx="32" cy="32" r="30" fill="url(#mz-silver)" />
-        <circle cx="32" cy="32" r="26.5" fill="#0e0f11" />
-        <circle cx="32" cy="32" r="24.5" fill="none" stroke="url(#mz-silver)" stroke-width=".8" stroke-dasharray="1.5 2.5" />
-        <path d="M24 17.5l3 3.2 5-4.7 5 4.7 3-3.2-1.2 5.3H25.2z" fill="url(#mz-silver)" />
-        <path d="M17 46V25.5h5.2L32 38l9.8-12.5H47V46h-5.4V34.2L32 46.2 22.4 34.2V46z" fill="url(#mz-red)" />
+{{-- Muzzy World logo, drawn after the sign on the building: a white disc with a red script "M",
+     then "uzzy" in bold italic and a slanted yellow "WORLD" badge with red letters. --}}
+<span {{ $attributes->merge(['class' => 'group inline-flex items-center gap-1.5']) }}>
+    <svg viewBox="0 0 64 64" class="size-14 shrink-0 drop-shadow-[0_4px_10px_rgb(0_0_0/0.25)] transition duration-700 ease-luxe group-hover:-rotate-6" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#ffffff" />
+        <circle cx="32" cy="32" r="30" fill="none" stroke="#dde0e5" stroke-width="1.5" />
+        <path d="M12 45c3-11 6.5-20 10.5-24 3-3 5.2-0.5 3.6 8.4L23 42c4-12 9-21 14-22 4-.8 4.2 4.6 2.5 11.5L37 42c4-12 9-21 14-21 4 0 3.4 7 1.4 13.5-1.6 5.4-1.4 9.5 2.6 8.6"
+            fill="none" stroke="#d7192a" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
 
     @unless ($compact)
-        <span class="flex flex-col leading-none">
+        <span class="flex flex-col items-start leading-none">
             <span @class([
-                'font-display text-[1.45rem] font-bold tracking-[0.14em] uppercase',
-                'text-silver-sheen' => $light,
-                'text-silver-sheen-dark dark:text-silver-sheen' => ! $light,
-            ])>Muzzy<span class="text-crimson-500 [-webkit-text-fill-color:#e44861]">world</span></span>
-            <span @class([
-                'mt-1 text-[0.58rem] font-medium tracking-[0.42em] uppercase',
-                'text-silver-300' => $light,
-                'text-silver-500 dark:text-silver-400' => ! $light,
-            ])>Hotel · Awka</span>
+                'font-sans text-[2.1rem] font-semibold italic tracking-tight',
+                'text-white' => $light,
+                'text-silver-950 dark:text-white' => ! $light,
+            ])>uzzy</span>
+            <span class="-mt-0.5 ml-1 -skew-x-12 rounded-[3px] bg-[#f5c400] px-2 py-[3px] shadow-sm shadow-black/30">
+                <span class="block skew-x-12 text-[0.72rem] font-bold tracking-[0.24em] text-[#d7192a] uppercase">World</span>
+            </span>
         </span>
     @endunless
 </span>

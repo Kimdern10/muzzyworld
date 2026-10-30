@@ -8,7 +8,7 @@ beforeEach(function () {
 });
 
 it('shows the public pages', function (string $route) {
-    $this->get(route($route))->assertOk()->assertSee('Muzzyworld', false);
+    $this->get(route($route))->assertOk()->assertSee('Muzzy World', false);
 })->with(['home', 'rooms.index', 'facilities', 'gallery', 'events', 'contact', 'booking.manage', 'privacy']);
 
 it('shows the home page sections and hotel structured data', function () {

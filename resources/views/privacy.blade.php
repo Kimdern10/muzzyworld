@@ -1,4 +1,4 @@
-<x-layouts::site title="Privacy policy" description="How Muzzyworld Hotel collects and uses your personal information.">
+<x-layouts::site title="Privacy policy" description="How Muzzy World collects and uses your personal information.">
     <x-page-hero eyebrow="Legal" title="Privacy policy" />
 
     <section class="py-16 sm:py-20">

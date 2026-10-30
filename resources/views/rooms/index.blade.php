@@ -1,4 +1,4 @@
-<x-layouts::site title="Rooms & suites" description="Compare rooms and suites at Muzzyworld Hotel, Awka, and check live availability and prices for your dates.">
+<x-layouts::site title="Rooms & suites" description="Compare rooms and suites at Muzzy World, Nibo, and check live availability and prices for your dates.">
     <x-page-hero eyebrow="Rooms & suites" title="Find the room that feels like yours" :image="\Database\Seeders\ContentSeeder::photo('1611892440504-42a792e24d32')"
         text="Every room includes breakfast, 24-hour power, fast Wi-Fi and daily housekeeping. Choose your dates to see live availability and prices." />
 

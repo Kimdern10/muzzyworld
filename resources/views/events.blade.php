@@ -1,6 +1,6 @@
 @php($s = \App\Models\Setting::values())
 
-<x-layouts::site title="Events & the Grand Hall" description="Host weddings, conferences and parties for up to 500 guests in the Grand Hall at Muzzyworld Hotel, Awka.">
+<x-layouts::site title="Events & the Grand Hall" description="Host weddings, conferences and parties for up to 500 guests in the Grand Hall at Muzzy World, Nibo.">
     <x-page-hero eyebrow="Events" :title="$s['events_title']" :image="\Database\Seeders\ContentSeeder::photo('1519167758481-83f550bb49b3')" :text="$s['events_text']">
         <a href="#enquire" class="btn-primary mt-10" data-reveal style="--delay: 500ms">Request a quote <x-icon name="arrow-right" class="size-4" /></a>
     </x-page-hero>

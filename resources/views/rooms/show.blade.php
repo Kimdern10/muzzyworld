@@ -1,4 +1,4 @@
-<x-layouts::site :title="$room->name" :description="$room->tagline.' From ₦'.number_format($room->price).' per night at Muzzyworld Hotel, Awka.'" :image="$room->coverUrl()">
+<x-layouts::site :title="$room->name" :description="$room->tagline.' From ₦'.number_format($room->price).' per night at Muzzy World, Nibo.'" :image="$room->coverUrl()">
     <x-slot:head>
         <script type="application/ld+json">{!! json_encode([
             '@context' => 'https://schema.org',

@@ -9,8 +9,9 @@
         body { font-family: DejaVu Sans, sans-serif; color: #1a1c20; font-size: 12px; margin: 0; }
         .band { background: #0e0f11; color: #fff; padding: 28px 40px; }
         .band table { width: 100%; }
-        .brand { font-family: DejaVu Serif, serif; font-size: 26px; letter-spacing: 4px; text-transform: uppercase; color: #dde0e5; }
-        .brand span { color: #e44861; }
+        .brand { font-family: DejaVu Sans, sans-serif; font-size: 26px; font-weight: bold; font-style: italic; color: #fff; }
+        .brand span { color: #ff3b47; }
+        .brand em { font-size: 12px; font-style: normal; letter-spacing: 3px; text-transform: uppercase; color: #d7192a; background: #f5c400; padding: 3px 8px; vertical-align: middle; }
         .sub { font-size: 9px; letter-spacing: 4px; color: #a0a6b0; text-transform: uppercase; }
         .stripe { height: 5px; background: #c8102e; }
         .wrap { padding: 32px 40px; }
@@ -28,7 +29,7 @@
 <body>
     <div class="band">
         <table><tr>
-            <td><div class="brand">Muzzy<span>world</span></div><div class="sub">Hotel · Awka</div></td>
+            <td><div class="brand"><span>M</span>uzzy <em>World</em></div><div class="sub">Nibo · Awka South</div></td>
             <td style="text-align:right; color:#a0a6b0; font-size:10px;">{{ $s['phone'] }}<br>{{ $s['email'] }}</td>
         </tr></table>
     </div>

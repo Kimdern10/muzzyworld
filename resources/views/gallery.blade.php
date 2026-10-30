@@ -1,5 +1,5 @@
-<x-layouts::site title="Gallery" description="Photos of rooms, dining, the pool and events at Muzzyworld Hotel, Awka.">
-    <x-page-hero eyebrow="Gallery" title="Moments at Muzzyworld" :image="\Database\Seeders\ContentSeeder::photo('1520250497591-112f2f40a3f4')" />
+<x-layouts::site title="Gallery" description="Photos of rooms, dining, the pool and events at Muzzy World, Nibo.">
+    <x-page-hero eyebrow="Gallery" title="Moments at Muzzy World" :image="\Database\Seeders\ContentSeeder::photo('1520250497591-112f2f40a3f4')" />
 
     <section class="py-16 sm:py-24" data-gallery>
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

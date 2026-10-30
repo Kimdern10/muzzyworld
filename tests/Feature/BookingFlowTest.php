@@ -96,7 +96,7 @@ it('downloads a PDF confirmation', function () {
     $this->get($booking->pdfUrl())
         ->assertOk()
         ->assertHeader('Content-Type', 'application/pdf')
-        ->assertDownload("muzzyworld-booking-{$booking->reference}.pdf");
+        ->assertDownload("muzzy-world-booking-{$booking->reference}.pdf");
 });
 
 it('finds a booking by reference and email', function () {

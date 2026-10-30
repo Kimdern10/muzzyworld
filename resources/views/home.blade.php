@@ -24,7 +24,7 @@
         <div class="pointer-events-none absolute top-32 right-8 hidden xl:block" data-reveal="zoom" style="--delay: 900ms">
             <svg viewBox="0 0 200 200" class="animate-spin-slow size-40 text-silver-300/70">
                 <defs><path id="seal" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
-                <text font-size="13.5" letter-spacing="6" fill="currentColor" font-family="var(--font-sans)"><textPath href="#seal">MUZZYWORLD · AWKA · LUXURY HOTEL · EST. 2026 ·</textPath></text>
+                <text font-size="13.5" letter-spacing="6" fill="currentColor" font-family="var(--font-sans)"><textPath href="#seal">MUZZY WORLD · NIBO · HOTEL · LEISURE · FITNESS ·</textPath></text>
             </svg>
             <x-site-logo compact class="absolute inset-0 m-auto size-11" />
         </div>
@@ -79,12 +79,12 @@
                     <img src="{{ \Database\Seeders\ContentSeeder::photo('1590490360182-c33d57733427') }}" alt="A Deluxe Room" loading="lazy" class="size-full object-cover" />
                 </div>
                 <div class="animate-float absolute bottom-10 left-4 rounded-2xl bg-crimson-600 px-6 py-5 text-white shadow-2xl shadow-crimson-900/40 sm:left-10">
-                    <p class="font-display text-4xl font-semibold">10 min</p>
-                    <p class="text-xs tracking-[0.2em] text-crimson-100 uppercase">to Government House</p>
+                    <p class="font-display text-4xl font-semibold">15 min</p>
+                    <p class="text-xs tracking-[0.2em] text-crimson-100 uppercase">from Awka town</p>
                 </div>
             </div>
             <div>
-                <p class="eyebrow" data-reveal>Welcome to Muzzyworld</p>
+                <p class="eyebrow" data-reveal>Welcome to Muzzy World</p>
                 <h2 class="heading mt-5" data-split>{{ $s['about_title'] }}</h2>
                 @foreach (\App\Models\Setting::paragraphs('about_text') as $i => $paragraph)
                     <p class="mt-6 text-lg leading-relaxed text-silver-600 dark:text-silver-300" data-reveal style="--delay: {{ 150 + $i * 100 }}ms">{{ $paragraph }}</p>
@@ -182,7 +182,7 @@
             <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                     <p class="eyebrow" data-reveal>Gallery</p>
-                    <h2 class="heading mt-5" data-split>A glimpse of Muzzyworld</h2>
+                    <h2 class="heading mt-5" data-split>A glimpse of Muzzy World</h2>
                 </div>
                 <a href="{{ route('gallery') }}" wire:navigate.hover class="btn-ghost shrink-0" data-reveal>Full gallery</a>
             </div>
@@ -237,11 +237,11 @@
         <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:px-8">
             <div class="lg:col-span-2">
                 <p class="eyebrow" data-reveal>Location</p>
-                <h2 class="heading mt-5" data-split>In the heart of Awka</h2>
+                <h2 class="heading mt-5" data-split>At the Eke-Nibo junction</h2>
                 <ul class="mt-10 space-y-6" data-reveal>
                     <li class="flex gap-4"><span class="grid size-11 shrink-0 place-items-center rounded-full bg-crimson-50 text-crimson-600 dark:bg-crimson-900/30 dark:text-crimson-300"><x-icon name="map-pin" /></span><span><span class="block font-medium text-silver-900 dark:text-white">Address</span><span class="text-silver-600 dark:text-silver-400">{{ \App\Models\Setting::address() }}</span></span></li>
                     <li class="flex gap-4"><span class="grid size-11 shrink-0 place-items-center rounded-full bg-crimson-50 text-crimson-600 dark:bg-crimson-900/30 dark:text-crimson-300"><x-icon name="phone" /></span><span><span class="block font-medium text-silver-900 dark:text-white">Reservations</span><a href="tel:{{ preg_replace('/\s+/', '', $s['phone']) }}" class="text-silver-600 hover:text-crimson-600 dark:text-silver-400">{{ $s['phone'] }}</a></span></li>
-                    <li class="flex gap-4"><span class="grid size-11 shrink-0 place-items-center rounded-full bg-crimson-50 text-crimson-600 dark:bg-crimson-900/30 dark:text-crimson-300"><x-icon name="truck" /></span><span><span class="block font-medium text-silver-900 dark:text-white">Getting here</span><span class="text-silver-600 dark:text-silver-400">10 minutes from Government House and UNIZIK, 45 minutes from Onitsha, about an hour from Asaba airport.</span></span></li>
+                    <li class="flex gap-4"><span class="grid size-11 shrink-0 place-items-center rounded-full bg-crimson-50 text-crimson-600 dark:bg-crimson-900/30 dark:text-crimson-300"><x-icon name="truck" /></span><span><span class="block font-medium text-silver-900 dark:text-white">Getting here</span><span class="text-silver-600 dark:text-silver-400">On Mbaukwu Road by the Eke-Nibo junction: about 15 minutes from Awka town, 45 minutes from Onitsha and about an hour from Asaba airport.</span></span></li>
                 </ul>
             </div>
             <div class="lg:col-span-3" data-reveal="zoom">

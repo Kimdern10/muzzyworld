@@ -1,4 +1,4 @@
-<x-layouts::site title="Facilities" description="Restaurant, lounge bar, swimming pool, fitness centre and a 500-seat event hall at Muzzyworld Hotel, Awka.">
+<x-layouts::site title="Facilities" description="Restaurant, lounge bar, swimming pool, fitness centre and a 500-seat event hall at Muzzy World, Nibo.">
     <x-page-hero eyebrow="Facilities" title="Dine, unwind and celebrate" :image="\Database\Seeders\ContentSeeder::photo('1571896349842-33c89424de2d')"
         text="From native soups at The Silver Spoon to laps in the pool and late cocktails at the Crimson Lounge, there is always something to enjoy." />
 

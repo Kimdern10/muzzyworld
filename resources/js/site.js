@@ -1,5 +1,5 @@
 /*
- * Muzzyworld public site: animations and small interactive pieces.
+ * Muzzy World public site: animations and small interactive pieces.
  * Pages are swapped by Livewire's wire:navigate, so everything that touches
  * the page is set up again on "livewire:navigated". Clicks use delegation on
  * the document, so they are bound only once.

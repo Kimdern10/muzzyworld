@@ -154,16 +154,16 @@ it('saves site settings and shows them on the website', function () {
 
     Livewire::test('pages::admin.settings')
         ->set('values.phone', '+234 809 111 2222')
-        ->set('values.hero_title', 'Welcome to the new Muzzyworld')
+        ->set('values.hero_title', 'Welcome to the new Muzzy World')
         ->call('save')
         ->assertHasNoErrors();
 
     expect(Setting::get('phone'))->toBe('+234 809 111 2222');
-    $this->get(route('home'))->assertSee('+234 809 111 2222')->assertSee('Welcome to the new Muzzyworld');
+    $this->get(route('home'))->assertSee('+234 809 111 2222')->assertSee('Welcome to the new Muzzy World');
 });
 
 it('creates an admin login from the command line', function () {
-    $this->artisan('app:create-admin', ['--name' => 'Manager', '--email' => 'Manager@Muzzyworld.test', '--password' => 'a-strong-password'])->assertSuccessful();
+    $this->artisan('app:create-admin', ['--name' => 'Manager', '--email' => 'Manager@MuzzyWorld.test', '--password' => 'a-strong-password'])->assertSuccessful();
 
     expect(User::query()->where('email', 'manager@muzzyworld.test')->sole()->is_admin)->toBeTrue();
 });

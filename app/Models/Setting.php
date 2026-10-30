@@ -27,17 +27,18 @@ class Setting extends Model
      */
     public const array DEFAULTS = [
         // Hotel details
-        'hotel_name' => 'Muzzyworld Hotel',
-        'tagline' => 'Luxury rooms, fine dining and grand events in the heart of Awka.',
+        'hotel_name' => 'Muzzy World',
+        'tagline' => 'Hotel, leisure, entertainment and fitness at the Eke-Nibo junction, Nibo.',
         'phone' => '+234 803 000 0000',
         'whatsapp' => '2348030000000',
         'email' => 'reservations@muzzyworld.com',
         'notification_email' => 'reservations@muzzyworld.com',
-        'street' => 'Zik Avenue, opposite Government House',
-        'city' => 'Awka',
+        'street' => 'Near Eke-Nibo junction, Mbaukwu Road',
+        'city' => 'Nibo, Awka South',
         'state' => 'Anambra State',
-        'latitude' => '6.2104',
-        'longitude' => '7.0722',
+        // Approximate position of Nibo; fine-tune in admin › Site settings.
+        'latitude' => '6.1716',
+        'longitude' => '7.0672',
         'check_in_time' => '14:00',
         'check_out_time' => '12:00',
         'facebook_url' => '',
@@ -46,18 +47,18 @@ class Setting extends Model
         'tiktok_url' => '',
 
         // Website text
-        'hero_eyebrow' => 'Awka · Anambra State',
+        'hero_eyebrow' => 'Nibo · Awka South · Anambra State',
         'hero_title' => 'Where every stay feels like royalty',
         'hero_text' => 'Elegant rooms and suites, a rooftop-view pool, an award-worthy kitchen and a grand hall for the moments that matter.',
-        'about_title' => 'A landmark of warm Igbo hospitality',
-        'about_text' => "Muzzyworld Hotel sits minutes from the Anambra State Government House, Nnamdi Azikiwe University and the Awka business district. Whether you are in town for work, a wedding or a quiet weekend, our team looks after every detail.\n\nExpect 24-hour power, fast Wi-Fi, secure parking and staff who remember your name.",
+        'about_title' => 'Anambra’s home of rest, leisure and entertainment',
+        'about_text' => "Muzzy World Entertainment Centre stands near the Eke-Nibo junction on Mbaukwu Road, a short drive from Awka. It brings together comfortable rooms and suites, dining, a bar, a swimming pool, a fitness centre and a grand hall, so you can stay, unwind and celebrate in one place.\n\nWhether you are in town for work, a wedding or a weekend away, expect 24-hour power, fast Wi-Fi, secure parking and staff who remember your name.",
         'restaurant_title' => 'The Silver Spoon restaurant & lounge',
         'restaurant_text' => 'Native soups and grills from our Anambra kitchen, continental favourites and a cocktail bar that stays open late. Breakfast is served daily from 6:30am.',
         'events_title' => 'The Grand Hall for weddings, conferences and celebrations',
         'events_text' => 'Seat up to 500 guests banquet-style, with stage lighting, a PA system, backup power, a bridal suite and in-house catering.',
         'booking_note' => 'Book now and pay at the hotel. We confirm every request by email, usually within a few hours.',
-        'seo_title' => 'Luxury hotel in Awka, Anambra',
-        'seo_description' => 'Book elegant rooms and suites at Muzzyworld Hotel, Awka. Restaurant & bar, swimming pool, gym and a 500-seat event hall for weddings and conferences.',
+        'seo_title' => 'Hotel, leisure & entertainment centre in Nibo, Awka',
+        'seo_description' => 'Book rooms and suites at Muzzy World Entertainment Centre, Eke-Nibo junction, Nibo, Awka South. Restaurant & bar, swimming pool, gym and a 500-seat event hall.',
         'privacy_policy' => '',
     ];
 

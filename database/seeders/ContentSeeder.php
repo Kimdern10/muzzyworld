@@ -76,7 +76,7 @@ class ContentSeeder extends Seeder
             [
                 'name' => 'Presidential Suite', 'price' => 350000, 'max_adults' => 4, 'max_children' => 2, 'bed' => 'Super king bed + twin room', 'size_sqm' => 120,
                 'tagline' => 'Our finest suite, with a butler and private lounge.',
-                'description' => "The crown of Muzzyworld: two bedrooms, a grand living and dining room, a private study, a kitchenette and a wrap-around terrace.\n\nA dedicated butler, airport-style VIP welcome, in-suite breakfast and evening canapés are all included.",
+                'description' => "The crown of Muzzy World: two bedrooms, a grand living and dining room, a private study, a kitchenette and a wrap-around terrace.\n\nA dedicated butler, airport-style VIP welcome, in-suite breakfast and evening canapés are all included.",
                 'extra' => ['Dedicated butler', 'Two bedrooms', 'Private terrace', 'Kitchenette', 'In-suite dining', 'Bathtub'], 'rooms' => ['601'], 'floor' => '6',
                 'photos' => ['1566073771259-6a8506099945', '1564501049412-61c2a3083791', '1563911302283-d2bc129e7570'],
             ],
@@ -170,7 +170,7 @@ class ContentSeeder extends Seeder
 
         $testimonials = [
             ['Chiamaka Okafor', 'Onitsha', 'We held our wedding reception in the Grand Hall and our guests are still talking about it. The team handled everything, and the bridal suite was beautiful.'],
-            ['Engr. Tunde Adeyemi', 'Lagos', "I stay here every time I have meetings at the Government House. Fast Wi-Fi, constant light and the best nsala soup I've had outside my mother's kitchen."],
+            ['Engr. Tunde Adeyemi', 'Lagos', "I stay here every time I have meetings in Awka. Fast Wi-Fi, constant light and the best nsala soup I've had outside my mother's kitchen."],
             ['Dr. Ngozi Eze', 'Abuja', 'Spotless rooms, very polite staff and a quiet night. The Executive Room was worth every naira. I will be back for the convocation.'],
             ['Emeka & Ada Nwosu', 'Enugu', 'A lovely weekend away. The pool, the cocktails at the lounge and breakfast in the Royal Suite made our anniversary unforgettable.'],
             ['Kelechi Obi', 'Port Harcourt', 'Booking online was simple and they confirmed within an hour. Check-in took two minutes. Highly recommended.'],

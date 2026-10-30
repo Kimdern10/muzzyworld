@@ -82,7 +82,7 @@ new #[Title('Enquiries')] class extends Component
                         </div>
                         <p class="whitespace-pre-line">{{ $enquiry->message }}</p>
                         <div class="flex gap-2">
-                            <flux:button size="sm" icon="envelope" :href="'mailto:'.$enquiry->email.'?subject='.rawurlencode('Re: your enquiry to Muzzyworld Hotel')">Reply by email</flux:button>
+                            <flux:button size="sm" icon="envelope" :href="'mailto:'.$enquiry->email.'?subject='.rawurlencode('Re: your enquiry to Muzzy World')">Reply by email</flux:button>
                             <flux:button size="sm" variant="ghost" wire:click="markUnread({{ $enquiry->id }})">Mark unread</flux:button>
                             <flux:button size="sm" variant="ghost" icon="trash" wire:click="delete({{ $enquiry->id }})" wire:confirm="Delete this enquiry?" aria-label="Delete" />
                         </div>
