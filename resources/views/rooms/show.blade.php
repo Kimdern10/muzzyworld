@@ -11,6 +11,7 @@
             'floorSize' => ['@type' => 'QuantitativeValue', 'value' => $room->size_sqm, 'unitCode' => 'MTK'],
             'offers' => ['@type' => 'Offer', 'price' => $room->price, 'priceCurrency' => 'NGN', 'unitText' => 'per night'],
         ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+        <style>@media (max-width: 1023px) { body { padding-bottom: 4.5rem; } }</style>
     </x-slot:head>
 
     <x-page-hero eyebrow="Rooms & suites" :title="$room->name" :image="$room->coverUrl()" :text="$room->tagline">
@@ -73,6 +74,12 @@
             </aside>
         </div>
     </section>
+
+    {{-- Phones: keep the way to the booking form in reach while reading about the room. --}}
+    <div class="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-silver-200 bg-white/95 py-3 pr-20 pl-4 backdrop-blur lg:hidden dark:border-silver-800 dark:bg-silver-950/95">
+        <p class="text-sm text-silver-600 dark:text-silver-300"><span class="font-display text-2xl font-semibold text-silver-950 dark:text-white">₦{{ number_format($room->price) }}</span> / night</p>
+        <a href="#book" class="btn-primary !px-5 !py-2.5">Book now</a>
+    </div>
 
     @if ($others->isNotEmpty())
         <section class="bg-silver-100 py-20 dark:bg-silver-900/50">
